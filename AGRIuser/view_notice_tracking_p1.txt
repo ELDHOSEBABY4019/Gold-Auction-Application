@@ -1,0 +1,74 @@
+<?php require('../config/autoload.php'); ?>
+<?php include('header.php'); ?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+</head>
+<body style="background-color:#f8f9fa;">
+
+<?php
+$dao = new DataAccess();
+
+//fetch branch id
+
+
+$actions = array(
+    'edit' => array(
+        'label' => '<i class="fas fa-envelope"></i>',
+        'link' => 'send.php',
+        'params' => array('id' => 'sol_id'),
+        'attributes' => array('class' => 'btn btn-icon btn-sm btn-info')
+    ),
+);
+
+$config = array(
+    'sol_id' => true,
+    'hiddenfields' => array(),
+    'actions_td' => false,
+);
+
+$join = array(
+    //'branch_table as bt' => array('bt.branch_id=s.branch_id', 'join'),
+    //'user_role as rt' => array('rt.role_id=s.role_id', 'join'),
+);
+
+$fields = array('s.sol_id', 's.branch_name', 's.cust_id','s.acc_no','s.tracking_no','s.expiry_date','s.notice');
+$data = $dao->selectAsTable($fields, 'customer_table as s', 's.cust_status=1', $join, $actions, $config);
+?>
+
+<div class="container mt-5">
+    <div class="card shadow-lg rounded">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">User Details</h3>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Sol no</th>
+                            <th scope="col">Branch Name</th>
+                            <th scope="col">Customer ID</th>
+                            <th scope="col">Account Number</th>
+                            <th scope="col">Tracking Number</th>
+                            <th scope="col">Expiry date</th>
+                            <th scope="col">Notice</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?= $data; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
